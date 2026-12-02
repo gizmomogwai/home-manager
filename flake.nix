@@ -56,6 +56,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
     };
+    herdr-app = {
+      url = "github:cormacc/nix-herdr-app";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -109,4 +113,3 @@
 # Local Variables:
 # workspace-buffer-comment: "home-manager | flake"
 # End:
-

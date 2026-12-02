@@ -166,24 +166,13 @@ agent module. New agents need only their own target declaration, not a skill lis
 
 * Feature-owned overlays
 =modules/features/editor.nix= contributes the Emacs overlay; =modules/features/herdr.nix= contributes
-the Rust overlay; =modules/features/nixgl.nix= contributes nixGL. =modules/flake/home.nix=
+the Rust and Herdr app overlays; =modules/features/nixgl.nix= contributes nixGL. =modules/flake/home.nix=
 only declares and consumes the shared =overlays= option. Contributions still apply
 globally to every home configuration, regardless of Home Manager feature selection.
 
-* herdr Copilot detection patch
-=patches/herdr-copilot-detection.patch= fixes detection of Nix-packaged Copilot
-running as =node= or =MainThread=. Applied by =modules/features/herdr.nix=; includes
-regression tests in upstream's =src/detect/mod.rs=.
-
-Based on herdr =916fcf8de029c6cac965b50f3cdb9687cd7d1537=. In an upstream checkout:
-#+begin_src sh
-git apply /path/to/home-manager/patches/herdr-copilot-detection.patch
-cargo test --locked --bin herdr detect::tests::identify_
-#+end_src
-
-Remove the local patch once the pinned upstream version includes the fix.
+* Herdr
+The common profile installs the original Herdr CLI and the separately pinned
+desktop app and core (=herdr-app= and =hc=). Update the desktop app and core
+together with =nix flake update herdr-app=.
 Building or switching Home Manager does not replace an already-running herdr
 server; plan its restart separately, without interrupting active sessions.
-
-Upstream currently accepts implementation PRs only from approved contributors.
-Check its contribution policy before submitting; a local patch is not PR approval.

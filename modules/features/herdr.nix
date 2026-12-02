@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  overlays = [(import inputs.rust-overlay)];
+  overlays = [(import inputs.rust-overlay) inputs.herdr-app.overlays.default];
 
   flake.modules.homeManager.herdr = {
     pkgs,
@@ -16,14 +16,14 @@
     # from the herdr flake input (not pkgs.herdr), so it can be bumped on its own:
     #   nix flake update herdr
     home.packages = [
-      ((pkgs.callPackage "${inputs.herdr}/nix/package.nix" {
-          rustPlatform = pkgs.makeRustPlatform {
-            cargo = toolchain;
-            rustc = toolchain;
-          };
-        }).overrideAttrs (previous: {
-          patches = (previous.patches or []) ++ [../../patches/herdr-copilot-detection.patch];
-        }))
+      (pkgs.callPackage "${inputs.herdr}/nix/package.nix" {
+        rustPlatform = pkgs.makeRustPlatform {
+          cargo = toolchain;
+          rustc = toolchain;
+        };
+      })
+      pkgs.herdr-desktop
+      pkgs.herdr-core
     ];
 
     # Configuration placeholders (check `herdr --help` / https://herdr.dev for the real keys):

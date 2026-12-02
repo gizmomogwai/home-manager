@@ -320,6 +320,26 @@
         "type": "github"
       }
     },
+    "herdr-app": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796175536,
+        "narHash": "sha256-huzey43D6pwoVIw0NOffUR7Tm7xpXO+RKOaaPVFfGXI=",
+        "owner": "cormacc",
+        "repo": "nix-herdr-app",
+        "rev": "50a17025ef0f889745d5ff36e36e2b4047c422cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cormacc",
+        "repo": "nix-herdr-app",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -439,6 +459,7 @@
         "flake-parts": "flake-parts",
         "fuzzed-delay": "fuzzed-delay",
         "herdr": "herdr",
+        "herdr-app": "herdr-app",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "matt-pocock": "matt-pocock",
