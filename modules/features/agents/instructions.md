@@ -5,9 +5,11 @@ One file for every agent: linked as `~/.claude/CLAUDE.md` and `~/.copilot/copilo
 ## Session defaults
 
 At session start, before the first reply, load these skills with the skill tool and keep them active for the whole session:
-- `caveman` — full intensity
+- `plain-language`
 - `ponytail` — full intensity
 - `dry`
+
+Load `caveman` only when requested.
 
 ## Shell commands
 
