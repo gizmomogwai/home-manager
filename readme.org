@@ -165,13 +165,14 @@ When composing a profile without =common=, select =agent-skills= alongside any
 agent module. New agents need only their own target declaration, not a skill list.
 
 * Feature-owned overlays
-=modules/features/editor.nix= contributes the Emacs overlay;
-=modules/features/nixgl.nix= contributes nixGL. =modules/flake/home.nix=
+=modules/features/editor.nix= contributes the Emacs overlay; =modules/features/herdr.nix= contributes
+the Rust and Herdr app overlays; =modules/features/nixgl.nix= contributes nixGL. =modules/flake/home.nix=
 only declares and consumes the shared =overlays= option. Contributions still apply
 globally to every home configuration, regardless of Home Manager feature selection.
 
 * Herdr
-The common profile installs =herdr=, =herdr-desktop=, and =herdr-core= from
-Nixpkgs unstable. Update them with =nix flake update nixpkgs=.
+The common profile installs the original Herdr CLI and the separately pinned
+desktop app and core (=herdr-app= and =hc=). Update the desktop app and core
+together with =nix flake update herdr-app=.
 Building or switching Home Manager does not replace an already-running herdr
 server; plan its restart separately, without interrupting active sessions.
