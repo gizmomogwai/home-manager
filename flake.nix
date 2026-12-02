@@ -50,16 +50,6 @@
       url = "git+ssh://git@github.com/gizmomogwai/fuzzed-delay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # own input instead of pkgs.herdr: update separately with `nix flake update herdr`
-    herdr = {
-      url = "github:herdrdev/herdr";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
-    herdr-app = {
-      url = "github:cormacc/nix-herdr-app";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -78,10 +68,6 @@
     ponytail = {
       url = "github:DietrichGebert/ponytail";
       flake = false;
-    };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     sesame = {
       url = "github:gizmomogwai/sesame";
