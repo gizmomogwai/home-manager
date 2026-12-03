@@ -43,6 +43,9 @@ the =proton-pass= desktop app, selected together by =common=.
 =modules/features/own-apps.nix= selects the default input-backed packages for dime, donies,
 sesame, spotify-dl, and worker.
 
+The =bookmarks= feature installs =fuzzed-delay= and =fuzzed-bookmark=.
+=start-bookmark= uses them to select a bookmark and fill any URL placeholders before opening it.
+
 * Linux voice typing
 The =whisper= feature installs the local model and =voice-type=. Key injection
 uses =xdotool= through the current X11 session; no input daemon, udev rule or
