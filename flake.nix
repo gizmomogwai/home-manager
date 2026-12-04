@@ -79,6 +79,7 @@
       url = "github:DietrichGebert/ponytail";
       flake = false;
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
