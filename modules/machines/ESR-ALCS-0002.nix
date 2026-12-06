@@ -19,6 +19,7 @@
           tailscale = {
             enable = true;
             hostname = "rex-esr";
+            allowTailnetMembers = true;
           };
         };
       }
