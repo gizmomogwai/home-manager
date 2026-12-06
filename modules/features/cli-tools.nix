@@ -98,6 +98,7 @@
       rsync
       rtk
       sff
+      sfm
       tealdeer
       tig
       tree
