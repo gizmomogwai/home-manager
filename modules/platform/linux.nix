@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   flake.modules.homeManager.linux = {
     config,
     pkgs,
@@ -9,6 +9,7 @@
       #      dive
       evince
       gimp
+      (config.lib.nixGL.wrap inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default)
       rmpc
       rofi
       rofi-calc

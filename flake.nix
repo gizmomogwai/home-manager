@@ -80,6 +80,8 @@
       flake = false;
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    # Keep upstream's nixpkgs pin for its Rust/Zig requirements and binary cache.
+    rex-rune.url = "github:shuv1337/rex-rune";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -114,4 +116,3 @@
 # Local Variables:
 # workspace-buffer-comment: "home-manager | flake"
 # End:
-

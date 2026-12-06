@@ -43,6 +43,10 @@ the =proton-pass= desktop app, selected together by =common=.
 =modules/features/own-apps.nix= selects the default input-backed packages for dime, donies,
 sesame, spotify-dl, and worker.
 
+Linux homes also install the Rex Rune desktop client from its own flake input,
+wrapped with nixGL. This does not change the Rex server. Keep the input's upstream
+nixpkgs pin; see [[https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md][upstream Nix guidance]] for requirements and the optional binary cache.
+
 The =bookmarks= feature installs =fuzzed-delay= and =fuzzed-bookmark=.
 =start-bookmark= uses them to select a bookmark and fill any URL placeholders before opening it.
 
