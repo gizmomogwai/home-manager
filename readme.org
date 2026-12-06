@@ -38,6 +38,8 @@ The former =base= module is no longer exported; consumers should select =common=
 * Application inventories
 =modules/features/cli-tools.nix= owns terminal tools; =modules/features/desktop-apps.nix= owns
 graphical applications. =common= selects both, preserving desktop apps on all hosts.
+The shared CLI tools include [[https://codeberg.org/sylphenix/sff][sff]], built from a pinned release with its extension
+script and bundled plugins. Run =sff= to browse the current directory.
 =modules/features/proton-pass.nix= owns the password-manager experience: =proton-cli= and
 the =proton-pass= desktop app, selected together by =common=.
 =modules/features/own-apps.nix= selects the default input-backed packages for dime, donies,

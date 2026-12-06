@@ -16,6 +16,54 @@
         mainProgram = "diskonaut";
       };
     };
+    sff = pkgs.stdenv.mkDerivation (finalAttributes: {
+      pname = "sff";
+      version = "1.3";
+      src = pkgs.fetchFromGitea {
+        domain = "codeberg.org";
+        owner = "sylphenix";
+        repo = "sff";
+        rev = finalAttributes.version;
+        hash = "sha256-J45bxHIPJ9mzVpI6DJWoh9cXRUGRsUXiomcNivi6J7Y=";
+      };
+      nativeBuildInputs = [pkgs.makeWrapper];
+      buildInputs = [pkgs.ncurses];
+      makeFlags = ["PREFIX=$(out)"];
+      postPatch = ''
+        substituteInPlace sff.c --replace-fail /usr/local/lib/sff "$out/lib/sff"
+      '';
+      postInstall = ''
+        wrapProgram "$out/bin/sff" --prefix PATH : ${lib.makeBinPath (
+          with pkgs;
+            [
+              bash
+              coreutils
+              file
+              findutils
+              gnused
+              less
+              vim
+            ]
+            ++ lib.optionals stdenv.hostPlatform.isLinux [xdg-utils]
+        )}
+      '';
+      doInstallCheck = true;
+      installCheckPhase = ''
+        runHook preInstallCheck
+        # -v prints the version; sff has no long option.
+        test "$("$out/bin/sff" -v)" = "sff ${finalAttributes.version}"
+        test -x "$out/lib/sff/sff-extfunc"
+        test -x "$out/lib/sff/plugins/fzf-find"
+        runHook postInstallCheck
+      '';
+      meta = {
+        description = "Simple and fast terminal file manager";
+        homepage = "https://codeberg.org/sylphenix/sff";
+        license = lib.licenses.bsd2;
+        mainProgram = "sff";
+        platforms = lib.platforms.unix;
+      };
+    });
   in {
     home.packages = with pkgs; [
       alejandra
@@ -49,6 +97,7 @@
       ripgrep
       rsync
       rtk
+      sff
       tealdeer
       tig
       tree
