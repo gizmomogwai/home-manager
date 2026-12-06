@@ -13,7 +13,15 @@
       nixgl-nvidia
       whisper
       inputs.rex.homeManagerModules.default
-      {services.rex.enable = true;}
+      {
+        services.rex = {
+          enable = true;
+          tailscale = {
+            enable = true;
+            hostname = "rex-esr";
+          };
+        };
+      }
     ];
   };
 }
