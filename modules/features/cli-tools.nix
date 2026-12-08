@@ -64,6 +64,24 @@
         platforms = lib.platforms.unix;
       };
     });
+    freehand = pkgs.python3Packages.buildPythonApplication {
+      pname = "freehand-ai";
+      version = "0.1.3";
+      pyproject = true;
+      src = pkgs.fetchurl {
+        url = "https://files.pythonhosted.org/packages/92/47/bebd4bbb1fd184f614f8e3a397b80493bfb5e7fbdd4869e680cfce9ae477/freehand_ai-0.1.3.tar.gz";
+        hash = "sha256-npz65buCCqi3Tv2+lMGi1zULg11dJTVpOuEd48gccbk=";
+      };
+      build-system = [pkgs.python3Packages.setuptools];
+      dependencies = with pkgs.python3Packages; [
+        anthropic
+        prompt-toolkit
+        rich
+      ];
+      # shortcut: Nixpkgs has anthropic 1.8; use the required version when it is packaged.
+      pythonRelaxDeps = ["anthropic"];
+      meta.mainProgram = "freehand";
+    };
   in {
     home.packages = with pkgs; [
       alejandra
@@ -74,6 +92,7 @@
       fastfetch
       fd
       ffmpeg
+      freehand
       fzf
       gdu
       gh
