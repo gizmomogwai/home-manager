@@ -43,6 +43,7 @@
       nix-tree
       nvd
       pandoc
+      pi-coding-agent
       poppler-utils
       rclone
       ripgrep
