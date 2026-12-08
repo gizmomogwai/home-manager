@@ -2,6 +2,11 @@
 nix flake update
 home-manager switch --flake .  # picks homeConfigurations."$USER@$(hostname)" from modules/machines
 
+On Ubuntu with NVIDIA, use [[file:nixGL-check.sh][the nixGL script]] to check the
+active driver and renderers from your desktop session. After a driver upgrade,
+use its =--prefetch= mode to get the new pin, =--build= to test without
+activating Home Manager, or =--switch= to activate and test.
+
 * Module layout
 Directories separate implementation, selection, and construction:
 

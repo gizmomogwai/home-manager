@@ -6,13 +6,13 @@
 }: {
   options.nvidiaVersion = lib.mkOption {
     type = lib.types.str;
-    default = "595.99.02";
+    default = "595.112.07";
     description = "Host nvidia driver version nixGL is pinned to (see check-nixgl-version).";
   };
   options.nvidiaHash = lib.mkOption {
     type = lib.types.str;
-    # nix store prefetch-file https://download.nvidia.com/XFree86/Linux-x86_64/<version>/NVIDIA-Linux-x86_64-<version>.run
-    default = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
+    # Use nixGL-check.sh --prefetch to get the version and hash together.
+    default = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
     description = "Hash of the nvidia .run file (pure eval needs it). Update together with nvidiaVersion.";
   };
 
@@ -51,10 +51,9 @@
         pkgs.mesa-demos
 
         (pkgs.writeShellScriptBin "check-nixgl-version" ''
-          host_version=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -1)
-          # Binary is named nixGLNvidia-<version>, extract the version suffix
-          nixgl_bin=$(ls ~/.nix-profile/bin/nixGLNvidia-* 2>/dev/null | head -1)
-          pinned_version=$(echo "$nixgl_bin" | grep -oP '(?<=nixGLNvidia-)[0-9.]+' || echo "unknown")
+          set -o errexit -o pipefail
+          host_version=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | sort --unique)
+          pinned_version=${lib.escapeShellArg config.nvidiaVersion}
           echo "Host Nvidia driver : $host_version"
           echo "NixGL pinned for   : $pinned_version"
           if [ "$host_version" = "$pinned_version" ]; then
