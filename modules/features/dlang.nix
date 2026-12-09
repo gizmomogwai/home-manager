@@ -1,19 +1,43 @@
 {
   flake.modules.homeManager.dlang = {pkgs, ...}: let
-    # serve-d reads ldc2.conf next to the ldc2 binary as a single file, but nixpkgs
-    # ships a directory of fragments. The real LDC binary stays in the original
-    # package, so it never sees this extra file.
-    ldc = pkgs.symlinkJoin {
-      name = "ldc-with-flat-conf-${pkgs.ldc.version}";
-      paths = [pkgs.ldc];
-      # serve-d 0.7 cannot parse the append operator `~=`. Plain `=` is enough for its import path lookup.
-      postBuild = "cat ${pkgs.ldc}/etc/ldc2.conf/*.conf | sed 's/~=/=/' > $out/bin/ldc2.conf";
-    };
+    release =
+      {
+        aarch64-darwin = {
+          platform = "osx-arm64";
+          hash = "sha256-Hpc42K1Hgat5f3hz1SWhlVDLBs+15nkdNixN9oK25cY=";
+        };
+        x86_64-linux = {
+          platform = "linux-x86_64";
+          hash = "sha256-t7xal7jq0xOmg3SmX5zlKfUe1dNzyetMYv7FImA9las=";
+        };
+      }
+      .${pkgs.stdenv.hostPlatform.system};
+    # Use the upstream release until nixpkgs ships a version that handles split LDC configs.
+    serve-d = pkgs.stdenvNoCC.mkDerivation (final: {
+      pname = "serve-d";
+      version = "0.9.1";
+      src = pkgs.fetchurl {
+        url = "https://github.com/Pure-D/serve-d/releases/download/v${final.version}/serve-d_${final.version}-${release.platform}.tar.gz";
+        inherit (release) hash;
+      };
+
+      nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.autoPatchelfHook];
+      buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.stdenv.cc.cc.lib];
+      sourceRoot = ".";
+      dontBuild = true;
+      dontStrip = true;
+      installPhase = ''
+        runHook preInstall
+        mkdir --parents "$out/bin"
+        install --mode=755 serve-d "$out/bin/serve-d"
+        runHook postInstall
+      '';
+    });
   in {
     home.packages = [
       pkgs.dub
-      ldc
-      pkgs.serve-d
+      pkgs.ldc
+      serve-d
     ];
   };
 }
