@@ -6,7 +6,6 @@
   }: let
     app = name: inputs.${name}.packages.${pkgs.stdenv.hostPlatform.system}.default;
     openGLApps = [
-      "chipmunk"
       "viewed"
     ];
   in {

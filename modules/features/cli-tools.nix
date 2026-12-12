@@ -4,18 +4,6 @@
     pkgs,
     ...
   }: let
-    diskonaut = pkgs.rustPlatform.buildRustPackage {
-      pname = "diskonaut-ng";
-      version = "0.13.2";
-      src = inputs.diskonaut;
-      cargoLock.lockFile = "${inputs.diskonaut}/Cargo.lock";
-      meta = {
-        description = "Terminal disk space navigator";
-        homepage = "https://github.com/neunenak/diskonaut";
-        license = lib.licenses.mit;
-        mainProgram = "diskonaut";
-      };
-    };
     sff = pkgs.stdenv.mkDerivation (finalAttributes: {
       pname = "sff";
       version = "1.3";
@@ -121,7 +109,6 @@
       tealdeer
       tig
       tree
-      diskonaut
     ];
   };
 }
