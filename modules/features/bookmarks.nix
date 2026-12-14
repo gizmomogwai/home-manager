@@ -15,9 +15,7 @@
         # no arguments defaults to fuzzed-delay otherwise the program and parameters from the commandline are used
         [ $# -eq 0 ] && set -- ${fuzzed-delay}/bin/fuzzed-delay
         line=$(${extract-bookmarks}/bin/extract-bookmarks-d | "$@") || exit 0
-        # The URL is the last field; pipes inside choice placeholders are not separators.
-        [[ $line =~ (^|\|)(([^|{]|\{[^{}]*\}|\{)*)$ ]] || exit 1
-        url=''${BASH_REMATCH[2]}
+        url=''${line##*|}
         [[ -n $url ]] || exit 0
         url=$(printf '%s\n' "$url" | ${fuzzed-delay}/bin/fuzzed-bookmark) || {
           bookmark_status=$?
