@@ -76,11 +76,11 @@
     "delay": {
       "flake": false,
       "locked": {
-        "lastModified": 1796765851,
-        "narHash": "sha256-27MgVO12CuHVpEPVHk/4lY3v+2xRjBB1PE7UThfVPKU=",
+        "lastModified": 1797263546,
+        "narHash": "sha256-BsQCxq3CJrtTV5ujWfe0mW7wEs4d2oUjeMTr00eAY8g=",
         "owner": "gizmomogwai",
         "repo": "delay",
-        "rev": "e4b2f91bb4996aecd15f3d7f75a74cd591be3a36",
+        "rev": "676543e853e88a4ce10e4be366ea772eb546877f",
         "type": "github"
       },
       "original": {
@@ -317,11 +317,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797023338,
-        "narHash": "sha256-eCR5v1FpzqdDIItUcD5jIR03ECKZ2gAbj9YMj1aq9Cw=",
+        "lastModified": 1797265557,
+        "narHash": "sha256-NJIC7VhRDHJV0lxZPa6JFeMykVm9h8SWhBz7IAmc7hc=",
         "ref": "refs/heads/main",
-        "rev": "722c7334684ff11cd2d70705e43fbd3bfc71d741",
-        "revCount": 12,
+        "rev": "2657ba75ee32e7401e65dc1536317be79029a313",
+        "revCount": 22,
         "type": "git",
         "url": "ssh://git@github.com/gizmomogwai/fuzzed-delay"
       },
